@@ -42,10 +42,15 @@ class PlanirovshhikMonitoringa:
                 })
 
     def pokazat_status(self):
+        uspeshno = len([z for z in self.istoriya if z["uspeshno"]])
+        neuspeshno = len(self.istoriya) - uspeshno
+
         print(f"\n{'=' * 45}")
         print(f"  СТАТУС ПЛАНИРОВЩИКА")
         print(f"  Интервал: {self.interval // 60} мин.")
         print(f"  Задач: {len(self.zadachi)}")
+        print(f"  Запусков: {len(self.istoriya)} | "
+              f"Успешно: {uspeshno} | Ошибок: {neuspeshno}")
         print(f"{'=' * 45}")
         for z in self.zadachi:
             posledniy = z["posledniy_zapusk"] or "не запускалась"
